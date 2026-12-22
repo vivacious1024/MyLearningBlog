@@ -4,7 +4,8 @@ import MarkdownIt from 'markdown-it'
 
 // 初始化 Markdown 解析器
 const md = new MarkdownIt({
-  html: true,
+  // 模型输出和用户输入都不可信，不允许它们注入原始 HTML。
+  html: false,
   linkify: true,
   typographer: true
 })
@@ -66,8 +67,7 @@ const sendMessage = async () => {
   const text = userInput.value
   userInput.value = ''
   
-  // 用户消息由 Markdown 渲染没啥必要，直接显示文本即可，或者也渲染
-  messages.value.push({ role: 'user', content: text, html: md.render(text).replace(/^<p>|<\/p>$/g, '') }) 
+  messages.value.push({ role: 'user', content: text })
   scrollToBottom()
 
   isLoading.value = true
@@ -76,16 +76,16 @@ const sendMessage = async () => {
     // 构造请求消息历史
     const apiMessages = [
       { role: 'system', content: SYSTEM_PROMPT },
-      ...messages.value.map(msg => ({ 
+      ...messages.value.filter(msg => !msg.failed).map(msg => ({
         role: msg.role === 'ai' ? 'assistant' : 'user', // OpenAI 格式要求 ai 角色名为 assistant
         content: msg.content 
-      })).slice(1), // 去掉第一条默认的欢迎语
-      { role: 'user', content: text }
+      })).slice(1) // 去掉第一条默认的欢迎语；当前消息已在历史中
     ]
 
     const response = await fetch(API_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(60000),
       body: JSON.stringify({
         model: 'Qwen/Qwen3-8B', // 你想要使用的模型
         messages: apiMessages,
@@ -94,15 +94,16 @@ const sendMessage = async () => {
       })
     })
 
+    if (!response.ok) throw new Error(`AI service returned HTTP ${response.status}`)
     const data = await response.json()
-    console.log('AI API Response:', data) // 方便调试
 
     if (data.error) {
       throw new Error(data.error.message || 'API Error')
     }
 
     // 兼容 OpenAI/SiliconFlow 返回格式
-    const reply = data.choices?.[0]?.message?.content || "抱歉，我没有理解你的问题。"
+    const reply = data.choices?.[0]?.message?.content
+    if (typeof reply !== 'string' || !reply.trim()) throw new Error('Invalid AI response')
     
     // 渲染 Markdown
     messages.value.push({ 
@@ -115,6 +116,7 @@ const sendMessage = async () => {
     messages.value.push({ 
       role: 'ai', 
       content: '连接失败',
+      failed: true,
       html: '连接失败：请检查 API 地址是否正确。'
     })
   } finally {
@@ -147,7 +149,8 @@ const sendMessage = async () => {
           <div v-for="(msg, index) in messages" :key="index" :class="['message', msg.role]">
             <div class="avatar">{{ msg.role === 'ai' ? '🤖' : '👤' }}</div>
             <!-- 使用 v-html 渲染 Markdown -->
-            <div class="bubble markdown-body" v-html="msg.html"></div>
+            <div v-if="msg.role === 'user'" class="bubble markdown-body user-text">{{ msg.content }}</div>
+            <div v-else class="bubble markdown-body" v-html="msg.html"></div>
           </div>
           
           <div v-if="isLoading" class="message ai">
@@ -330,6 +333,8 @@ const sendMessage = async () => {
   color: white;
   border-top-right-radius: 2px;
 }
+
+.user-text { white-space: pre-wrap; }
 
 /* 输入区域 */
 .chat-input-area {
