@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeetCode 56 · 合并区间交互实验</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f7fb;--paper:#fff;--ink:#172944;--muted:#60718a;--line:#dce4ef;--soft:#edf3fb;--accent:#2563b7;--good:#167247;--goodbg:#e6f5ec;--bad:#9c4a28;--badbg:#fff0e4;font:15px/1.55 system-ui,-apple-system,"Microsoft YaHei",sans-serif}@media(prefers-color-scheme:dark){:root{--bg:#111925;--paper:#192333;--ink:#e7edf7;--muted:#abbad1;--line:#35455b;--soft:#23334a;--accent:#8bbcff;--good:#83d9a7;--goodbg:#193a2d;--bad:#ffc095;--badbg:#413023}}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg)}main{max-width:920px;margin:auto;padding:16px}header{margin:5px 0 15px}h1{font-size:clamp(22px,4vw,32px);line-height:1.25;margin:0 0 8px}h2{font-size:21px;margin:0 0 7px;line-height:1.35}p{margin:7px 0 12px}.muted{font-size:13px;color:var(--muted)}.panel{border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:20px;margin-bottom:16px}.embed main{padding:4px}.embed header,.embed nav{display:none}.embed .panel{margin:0}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.spread{justify-content:space-between}nav{margin-bottom:18px}nav a{border:1px solid var(--line);border-radius:20px;padding:6px 10px;text-decoration:none;color:var(--accent);font-size:13px}.controls{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.controls button{flex:1;min-width:85px}button,select,input,textarea{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:8px;background:var(--soft);padding:8px 10px}button{cursor:pointer}button:hover:not(:disabled){border-color:var(--accent)}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.primary{background:#2365c1;color:#fff;border-color:#2365c1}.mono,code,textarea{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}code{color:var(--accent)}.message{padding:10px 12px;border-radius:9px;background:var(--soft);margin:10px 0;font-size:14px;overflow-wrap:anywhere}.ok{background:var(--goodbg);color:var(--good)}.bad{background:var(--badbg);color:var(--bad)}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}.fields label{display:grid;gap:3px;font-size:12px;color:var(--muted)}.fields input{width:100%;min-width:0}.axis{position:relative;height:22px;border-bottom:1px solid var(--line);margin:8px 0 5px}.axis span{position:absolute;transform:translateX(-50%);font-size:11px;color:var(--muted);white-space:nowrap}.track{position:relative;min-height:33px;background:var(--soft);border-radius:6px;margin:4px 0}.segment{position:absolute;top:6px;min-width:4px;height:21px;border-radius:5px;background:#3575c7;color:white;display:flex;align-items:center;justify-content:center;font:12px ui-monospace,Consolas,monospace;white-space:nowrap}.seg-b{background:#168765}.seg-good{background:#168765}.seg-current{background:#2874d2}.seg-candidate{background:#d97706}.seg-pass{background:#a1afc2}.seg-result{background:#7855b8}.tracktext{display:flex;align-items:center;gap:6px;font-size:12px;margin:4px 0}.tracktext label{width:72px;flex:0 0 72px;color:var(--muted)}.tracktext .track{flex:1;margin:0}.tracktext strong{width:104px;flex:0 0 104px;text-align:right;font:12px ui-monospace,Consolas,monospace}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}.stat{background:var(--soft);padding:9px;border-radius:9px}.stat span{display:block;font-size:11px;color:var(--muted)}.stat strong{font-size:19px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.bar{height:9px;border-radius:999px;background:var(--soft);overflow:hidden;margin:4px 0 12px}.bar>div{height:100%;border-radius:999px;transition:width .15s}.sliderrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;margin:12px 0}.sliderrow input{width:100%;accent-color:var(--accent);padding:0}.chips{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0;min-height:24px}.chip{background:var(--soft);border:1px solid var(--line);padding:4px 8px;border-radius:7px;font:13px ui-monospace,Consolas,monospace}.chip.current{background:#2365c1;color:white}.chip.candidate{background:#d97706;color:white}.chip.pass{opacity:.55}.chip.saved{background:var(--goodbg);color:var(--good);border-color:var(--good)}textarea{width:100%;min-height:66px;resize:vertical;line-height:1.5;display:block}.smalltitle{font-size:13px;font-weight:700;margin:12px 0 4px}.legend span{font-size:12px;color:var(--muted);display:inline-flex;align-items:center;gap:4px}.dot{width:9px;height:9px;border-radius:3px;display:inline-block}.progress{height:5px;border-radius:9px;background:var(--soft);overflow:hidden}.progress div{height:100%;background:#3575c7}.scrollplot{max-height:310px;overflow:auto;padding:3px 8px 3px 4px}.resultplot{max-height:180px;overflow:auto}[hidden]{display:none!important}@media(max-width:500px){:root{font-size:14px}.panel{padding:12px}.embed main{padding:2px}.tracktext label{width:45px;flex-basis:45px}.tracktext strong{width:75px;flex-basis:75px;font-size:10px}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.stat strong{font-size:16px}}
+</style>
+<body>
+<main>
+<header><h1>合并区间 · 交互实验</h1><p class="muted">从相交判断到排序后的双指针扫描。</p></header>
+<nav class="row"><a href="#overlap">相交判断</a><a href="#complexity">复杂度</a><a href="#scan">双指针</a><a href="#">全部</a></nav>
+<section class="panel" id="overlap">
+<h2>两个闭区间如何合并？</h2><p class="muted">修改左右端点，观察两个区间是否相交。相接端点也属于相交。</p>
+<div class="fields">
+<label>A 左端点<input type="number" id="al" min="0" max="20" value="1"></label>
+<label>A 右端点<input type="number" id="ar" min="0" max="20" value="5"></label>
+<label>B 左端点<input type="number" id="bl" min="0" max="20" value="3"></label>
+<label>B 右端点<input type="number" id="br" min="0" max="20" value="8"></label>
+</div>
+<div class="controls" id="overlap-presets"><button data-v="1,5,3,8">相交</button><button data-v="1,4,4,7">相接</button><button data-v="1,8,3,5">包含</button><button data-v="1,3,6,9">分离</button></div>
+<div id="overlap-plot"></div>
+<div class="message" id="overlap-message" aria-live="polite"></div>
+<div class="mono muted" id="overlap-test"></div>
+</section>
+<section class="panel" id="complexity">
+<h2>减少比较次数，不等于降低复杂度</h2><p class="muted">比较三种方式的区间比较次数；不包含排序、集合操作及函数开销。</p>
+<div class="sliderrow"><label for="size">区间数量 n</label><input id="size" type="range" min="1" max="10000" value="10000"><output id="size-value">10000</output></div>
+<div id="complex-bars"></div>
+<div class="message" id="complex-summary"></div>
+<p class="muted">排序后的双指针算法：n&gt;0 时，恰好调用 n−1 次 submerge；总体复杂度仍需计入排序，为 O(n log n)。</p>
+</section>
+<section class="panel" id="scan">
+<h2>最终 AC 代码 · 双指针逐步模拟</h2><p class="muted">输入区间后点击“排序并开始”。演示会原样模拟代码对 intervals[i] 的右端点修改，并在每组结束时执行 i=j。</p>
+<label for="input">输入二维数组（最多 12 个区间，用于演示）</label>
+<textarea id="input" rows="2">[[8,10],[2,4],[15,18],[3,6],[1,3],[10,12]]</textarea>
+<div class="controls"><button class="primary" id="load">排序并开始</button><select id="preset" aria-label="示例选择"><option value="">选择测试用例</option><option value="chain">连续相交</option><option value="nested">互相包含</option><option value="disjoint">全部分离</option><option value="touch">端点相接</option><option value="empty">空输入</option></select></div>
+<div id="scan-error" class="message bad" role="alert" hidden></div>
+<div class="smalltitle">当前 intervals（排序后、包含原地修改）</div>
+<div class="row legend"><span><i class="dot" style="background:#2874d2"></i>i：正在合并</span><span><i class="dot" style="background:#d97706"></i>j：待比较</span><span><i class="dot" style="background:#a1afc2"></i>已处理</span></div>
+<div class="scrollplot" id="scan-plot"></div>
+<div class="stats"><div class="stat"><span>i</span><strong id="scan-i">0</strong></div><div class="stat"><span>j</span><strong id="scan-j">1</strong></div><div class="stat"><span>submerge 调用次数</span><strong id="scan-count">0</strong></div></div>
+<div class="message" id="scan-message" aria-live="polite"></div>
+<div class="smalltitle">result（已完成的区间）</div>
+<div class="chips" id="scan-result"></div>
+<div class="row spread"><span class="muted" id="scan-progress"></span><span class="muted" id="scan-status"></span></div>
+<div class="progress"><div id="scan-bar"></div></div>
+<div class="controls"><button id="reset">重置</button><button id="prev">上一步</button><button class="primary" id="next">下一步</button><button id="end">运行到底</button></div>
+</section>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const fmt=x=>'['+x.join(', ')+']';
+const number=n=>n.toLocaleString('en-US');
+const clone=a=>a.map(x=>x.slice());
+const ids=['overlap','complexity','scan'];
+function route(){let id=location.hash.slice(1),single=ids.includes(id);ids.forEach(x=>$(x).hidden=single&&x!==id);document.body.classList.toggle('embed',single&&window.self!==window.top);if(single)window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);
+function scale(a){const flat=a.flat();const min=flat.length?Math.min(...flat):0,max=flat.length?Math.max(...flat):1;return [min,max===min?min+1:max]}
+function axis(min,max){let count=Math.min(max>999?3:5,max-min),values=Array.from({length:count+1},(_,i)=>Math.round(min+(max-min)*i/count));return '<div class="tracktext"><label></label><div class="axis" style="flex:1">'+values.map(v=>'<span style="left:'+((v-min)/(max-min)*94+3)+'%">'+v+'</span>').join('')+'</div><strong></strong></div>'}
+function track(x,min,max,cls,label){let left=3+(x[0]-min)/(max-min)*94,w=(x[1]-x[0])/(max-min)*94;return '<div class="tracktext"><label>'+label+'</label><div class="track"><div aria-label="'+fmt(x)+'" class="segment '+cls+'" style="left:'+left+'%;width:'+w+'%"></div></div><strong>'+fmt(x)+'</strong></div>'}
+function overlapRender(){const elems=['al','ar','bl','br'].map($),raw=elems.map(e=>e.value),v=raw.map(Number),msg=$('overlap-message');if(raw.some(x=>x==='')||v.some(x=>!Number.isInteger(x)||x<0||x>20)||v[0]>v[1]||v[2]>v[3]){msg.className='message bad';msg.textContent='请输入 0—20 的整数，并确保每个左端点 ≤ 右端点。';$('overlap-plot').innerHTML='';$('overlap-test').textContent='';return}const a=v.slice(0,2),b=v.slice(2),ok=a[1]>=b[0]&&a[0]<=b[1],r=[Math.min(a[0],b[0]),Math.max(a[1],b[1])],[min,max]=scale([a,b]);$('overlap-plot').innerHTML=axis(min,max)+track(a,min,max,'seg-current','A')+track(b,min,max,'seg-b','B')+(ok?track(r,min,max,'seg-result','合并'):'');msg.className='message '+(ok?'ok':'bad');msg.textContent=ok?'相交：合并后为 '+fmt(r)+(a[1]===b[0]||b[1]===a[0]?'（端点相接）':''):'不相交：保留两个区间。';$('overlap-test').textContent='a[1] < b[0] || a[0] > b[1] = '+(!ok)}
+['al','ar','bl','br'].forEach(id=>$(id).oninput=overlapRender);
+$('overlap-presets').onclick=e=>{const b=e.target.closest('button[data-v]');if(b){b.dataset.v.split(',').forEach((v,i)=>$(['al','ar','bl','br'][i]).value=v);overlapRender()}};
+function complexityRender(){const n=Number($('size').value),full=n*n,half=n*(n-1)/2,scan=n-1;$('size-value').textContent=number(n);$('complex-bars').innerHTML=[['原双层循环',full,'#d96161','O(n²)'],['j=i+1 双层循环',half,'#d97706','O(n²)'],['排序后双指针',scan,'#168765','O(n) 扫描']].map(([name,c,color,cost])=>'<div class="row spread"><span>'+name+' <small class="muted">'+cost+'</small></span><strong class="mono">'+number(c)+'</strong></div><div class="bar"><div style="width:'+(c?Math.max(0.4,100*c/full):0)+'%;background:'+color+'"></div></div>').join('');$('complex-summary').textContent=n>1?'半矩阵枚举仍是二次复杂度；同样的输入规模下，单次扫描比它少 '+number(half-scan)+' 次比较。':'只有一个区间，不需要进行区间合并比较。'}
+$('size').oninput=complexityRender;
+function makeFrames(raw){
+ let a=clone(raw).sort((x,y)=>x[0]-y[0]||x[1]-y[1]),result=[],frames=[],count=0,i=0,j=null;
+ const add=(msg,done=false)=>frames.push({a:clone(a),result:clone(result),i,j,count,msg,done});
+ if(a.length===0){add('输入为空，外层 while 不执行，直接返回空数组。',true);return frames}
+ while(i<a.length){
+   j=i+1;add('开始新的一组：令 j=i+1；当前合并区间为 '+fmt(a[i])+'。');
+   while(j<a.length){
+     const old=a[i].slice(),b=a[j].slice();count++;
+     if(old[1]<b[0]){
+       add('比较 '+fmt(old)+' 与 '+fmt(b)+'：'+old[1]+' < '+b[0]+'，submerge 返回 false，结束内层循环。');
+       break;
+     }
+     a[i][1]=Math.max(old[1],b[1]);j++;
+     add('比较 '+fmt(old)+' 与 '+fmt(b)+'：相交，右端点取 max('+old[1]+', '+b[1]+') = '+a[i][1]+'，随后 j++。');
+   }
+   const ended=j===a.length,merged=a[i].slice();result.push(merged);i=j;j=null;
+   add((ended?'j==n，短路退出内层循环。':'当前组结束。')+'将 '+fmt(merged)+' 放入 result，执行 i=j。',i===a.length);
+ }
+ return frames;
+}
+const presets={chain:[[1,2],[3,6],[2,3],[9,10]],nested:[[2,3],[1,8],[4,5],[1,2]],disjoint:[[6,7],[1,2],[4,5]],touch:[[4,4],[1,4],[4,5],[8,10]],empty:[]};
+let frames=[],pos=0,original=[];
+function validate(s){const a=JSON.parse(s);if(!Array.isArray(a)||a.length>12||!a.every(x=>Array.isArray(x)&&x.length===2&&x.every(v=>Number.isInteger(v)&&v>=0&&v<=10000)&&x[0]<=x[1]))throw Error('请输入最多 12 对合法端点，范围 0—10000，且左端点 ≤ 右端点。');return a}
+function load(){try{original=validate($('input').value);frames=makeFrames(original);pos=0;$('scan-error').hidden=true;renderScan()}catch(e){$('scan-error').hidden=false;$('scan-error').textContent=e instanceof SyntaxError?'JSON 格式不正确。示例：[[1,3],[2,6]]':e.message}}
+function renderScan(){if(!frames.length)return;const f=frames[pos],[min,max]=scale(original),plot=$('scan-plot');plot.innerHTML=f.a.length?axis(min,max)+f.a.map((x,k)=>track(x,min,max,f.done||k<f.i?'seg-pass':k===f.i?'seg-current':k===f.j?'seg-candidate':'seg-pass','下标 '+k+(k===f.i&&!f.done?' · i':k===f.j?' · j':''))).join(''):'<p class="muted">空数组</p>';
+$('scan-i').textContent=f.i;$('scan-j').textContent=f.j===null?'—':f.j;$('scan-count').textContent=f.count;
+$('scan-message').textContent=f.msg+(f.done?' 合并完成。':'');$('scan-message').className='message '+(f.done?'ok':'');
+$('scan-result').innerHTML=f.result.length?f.result.map(x=>'<span class="chip saved">'+fmt(x)+'</span>').join(''):'<span class="muted">尚未保存任何区间</span>';
+$('scan-progress').textContent='步骤 '+(pos+1)+' / '+frames.length;$('scan-status').textContent=f.done?'最终 '+f.result.length+' 个区间':'扫描中';$('scan-bar').style.width=(frames.length===1?100:pos/(frames.length-1)*100)+'%';
+$('prev').disabled=pos===0;$('next').disabled=pos===frames.length-1;$('end').disabled=pos===frames.length-1}
+$('load').onclick=load;$('preset').onchange=e=>{if(e.target.value){$('input').value=JSON.stringify(presets[e.target.value]);load()}};
+$('reset').onclick=()=>{pos=0;renderScan()};$('prev').onclick=()=>{pos=Math.max(0,pos-1);renderScan()};$('next').onclick=()=>{pos=Math.min(frames.length-1,pos+1);renderScan()};$('end').onclick=()=>{pos=frames.length-1;renderScan()};
+overlapRender();complexityRender();load();route();
+</script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeetCode 672 · 灯泡开关 Ⅱ 交互实验</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f7fb;--paper:#fff;--ink:#172944;--muted:#60718a;--line:#dce4ef;--soft:#f0f5fc;--accent:#2563b7;--good:#167247;--goodbg:#e6f5ec;--bad:#9c4a28;--badbg:#fff0e4;--lit:#ffcc43;--off:#a3afbf;font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;font-size:15px}
+@media(prefers-color-scheme:dark){:root{--bg:#111925;--paper:#192333;--ink:#e7edf7;--muted:#abbad1;--line:#35455b;--soft:#23334a;--accent:#8bbcff;--good:#83d9a7;--goodbg:#193a2d;--bad:#ffc095;--badbg:#413023;--off:#67768b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);line-height:1.55}main{max-width:920px;margin:auto;padding:16px}header{margin:6px 0 18px}h1{font-size:clamp(22px,4vw,32px);line-height:1.25;margin:0 0 8px}h2{font-size:21px;line-height:1.3;margin:0 0 6px}p{margin:6px 0 12px}.muted{color:var(--muted);font-size:13px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}.embed main{padding:4px}.embed header,.embed nav{display:none}.embed .panel{margin:0}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.spread{justify-content:space-between}.controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.controls button{flex:1;min-width:105px}button{font:inherit;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:9px 13px;cursor:pointer;transition:background .15s,transform .15s}button:hover:not(:disabled){border-color:var(--accent);transform:translateY(-1px)}button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button:disabled{opacity:.42;cursor:not-allowed}.primary{background:#2365c1;color:white;border-color:#2365c1}.primary:hover:not(:disabled){background:#174f9d}nav a{font-size:13px;color:var(--accent);text-decoration:none;padding:6px 10px;border:1px solid var(--line);border-radius:20px}nav{margin:0 0 16px}.bulbs{display:grid;grid-template-columns:repeat(var(--cols,6),minmax(0,1fr));gap:7px;margin:14px 0;text-align:center}.bulb{min-width:0;display:grid;justify-items:center;gap:2px;color:var(--muted);font-size:12px}.bulb svg{width:100%;max-width:56px;height:auto;overflow:visible}.bulb strong{font-size:16px;color:var(--ink)}.bulb.on strong{color:var(--good)}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.stat{background:var(--soft);border-radius:10px;padding:10px;overflow-wrap:anywhere}.stat span{color:var(--muted);display:block;font-size:12px}.stat strong{font-size:20px;font-variant-numeric:tabular-nums}.switchgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.switchgrid button{text-align:left}.switchgrid small{display:block;color:var(--muted);font-size:12px}.mono,code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}code{color:var(--accent);background:var(--soft);padding:2px 5px;border-radius:4px}.history{overflow-wrap:anywhere}.sliderrow{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;margin:12px 0}input[type=range]{width:100%;min-width:0;accent-color:var(--accent)}output{font-weight:700;font-variant-numeric:tabular-nums}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.combo{padding:8px 3px;text-align:center;border-radius:8px;border:1px solid var(--line);background:var(--soft);font-size:12px;color:var(--muted)}.combo strong{display:block;font-size:18px;color:var(--ink)}.combo.ok{background:var(--goodbg);border-color:var(--good);color:var(--good)}.message{padding:10px 12px;border-radius:8px;background:var(--soft);margin:10px 0;font-size:14px}.message.ok{background:var(--goodbg);color:var(--good)}.message.bad{background:var(--badbg);color:var(--bad)}.bits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0;text-align:center}.bit{padding:8px;border-radius:9px;background:var(--soft);border:1px solid var(--line);font-size:25px;font-weight:700;width:100%}.bit.on{background:#2365c1;color:#fff;border-color:#2365c1}.bitlabel{font-size:12px;color:var(--muted);margin:4px 0}.period-grid{display:grid;grid-template-columns:54px repeat(12,minmax(0,1fr));gap:3px;align-items:center;text-align:center;font-size:12px;margin:12px 0}.period-grid .cell{min-height:25px;display:grid;place-items:center;border-radius:4px;background:var(--soft);color:var(--muted)}.period-grid .hit{background:var(--goodbg);color:var(--good);font-weight:bold}.period-grid .second{border-bottom:2px solid var(--accent)}.bar{height:6px;background:var(--soft);border-radius:999px;overflow:hidden;margin:10px 0}.bar div{height:100%;background:#3677d5;transition:width .15s}.chips{display:flex;flex-wrap:wrap;gap:6px;min-height:28px}.chip{padding:3px 8px;border:1px solid var(--line);background:var(--soft);border-radius:6px;font:14px ui-monospace,Consolas,monospace}.smalltitle{font-weight:700;font-size:14px;margin:12px 0 6px}.final{font-size:20px;font-weight:700;color:var(--good)}[hidden]{display:none!important}
+@media(max-width:500px){:root{font-size:14px}.panel{padding:13px}.bulbs{gap:3px}.stat{padding:7px}.stat strong{font-size:17px}.combo strong{font-size:15px}.combo{font-size:11px}.period-grid{grid-template-columns:43px repeat(12,minmax(0,1fr));gap:2px;font-size:10px}.controls button{min-width:84px;padding:8px 6px}.embed main{padding:2px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>灯泡开关 Ⅱ · 交互实验</h1><p class="muted">从反转操作到状态压缩，逐步理解 LeetCode 672。</p></header>
+<nav class="row"><a href="#switches">开关模拟</a><a href="#parity">奇偶性</a><a href="#period">周期</a><a href="#mask">位运算</a><a href="#enumeration">算法演示</a><a href="#">全部模块</a></nav>
+
+<section class="panel" id="switches">
+<h2>四个开关模拟器</h2><p class="muted">点击开关反转对应灯泡。连续按同一开关两次，观察状态恢复。</p>
+<div class="sliderrow"><label for="sim-n">灯泡数量</label><input id="sim-n" type="range" min="1" max="12" value="6"><output id="sim-n-value">6</output></div>
+<div class="bulbs" id="sim-bulbs" aria-live="polite"></div>
+<div class="switchgrid" id="sim-buttons"></div>
+<div class="stats"><div class="stat"><span>已按压次数</span><strong id="sim-total">0</strong></div><div class="stat"><span>等效奇偶位 abcd</span><strong class="mono" id="sim-bits">0000</strong></div><div class="stat"><span>亮灯数量</span><strong id="sim-lit">6</strong></div></div>
+<div class="smalltitle">当前状态 <code id="sim-state">111111</code></div>
+<p class="muted history" id="sim-history">操作序列：尚未按压</p>
+<button id="sim-reset">恢复初始状态</button>
+</section>
+
+<section class="panel" id="parity">
+<h2>16 种等效组合的合法性</h2><p class="muted">绿色表示 cnt ≤ presses 且剩余次数为偶数；abcd 依次对应开关 1—4。</p>
+<div class="sliderrow"><label for="parity-p">presses</label><input id="parity-p" type="range" min="0" max="10" value="3"><output id="parity-value">3</output></div>
+<div class="cards" id="parity-grid"></div>
+<div class="stats"><div class="stat"><span>全部组合</span><strong>16</strong></div><div class="stat"><span>合法组合</span><strong id="parity-count">8</strong></div><div class="stat"><span>剩余次数规则</span><strong style="font-size:15px">非负偶数</strong></div></div>
+<p class="muted">合法组合数不一定等于不同灯泡状态数；仍需计算状态并去重。</p>
+</section>
+
+<section class="panel" id="period">
+<h2>为什么只需要前 6 个灯泡？</h2><p class="muted">点击选择开关的奇偶位，比较编号 1—6 与 7—12 的控制关系。</p>
+<div id="period-grid" class="period-grid"></div>
+<div class="bits" id="period-bits"></div>
+<div id="period-bulbs" class="bulbs" style="--cols:12"></div>
+<div class="message">前 6 位：<code id="period-first"></code>　后 6 位：<code id="period-second"></code></div>
+<p class="muted">周期为 lcm(1, 2, 2, 3) = 6，因此相差 6 的灯泡状态相同。</p>
+</section>
+
+<section class="panel" id="mask">
+<h2>二进制枚举 mask</h2><p class="muted">拖动滑块或点击二进制位；右移取位后再与 1 按位与。</p>
+<div class="sliderrow"><label for="mask-input">mask</label><input id="mask-input" type="range" min="0" max="15" value="13"><output id="mask-value">13</output></div>
+<div class="bits" id="mask-bits"></div>
+<div class="message mono" id="mask-formulas"></div>
+<div class="row spread"><span class="muted">最少按压次数 cnt</span><strong id="mask-count"></strong></div>
+</section>
+
+<section class="panel" id="enumeration">
+<h2>完整算法 · 逐步模拟</h2><p class="muted">从 mask=0 到 15：检查合法性 → 计算状态 → 插入 set 去重。</p>
+<div class="sliderrow"><label for="enum-n">灯泡数 n</label><input id="enum-n" type="range" min="1" max="12" value="3"><output id="enum-n-value">3</output></div>
+<div class="sliderrow"><label for="enum-p">presses</label><input id="enum-p" type="range" min="0" max="10" value="2"><output id="enum-p-value">2</output></div>
+<div class="row spread"><strong id="enum-current">即将处理 mask = 0</strong><span class="muted" id="enum-progress">0 / 16</span></div>
+<div class="bar" role="progressbar" aria-label="枚举进度" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0" id="enum-bar"><div style="width:0%"></div></div>
+<div class="bits" id="enum-bits"></div>
+<div class="stats"><div class="stat"><span>最少次数 cnt</span><strong id="enum-cnt">0</strong></div><div class="stat"><span>剩余次数</span><strong id="enum-left">2</strong></div><div class="stat"><span>set.size()</span><strong id="enum-size">0</strong></div></div>
+<div class="message" id="enum-message" aria-live="polite"></div>
+<div id="enum-bulbs" class="bulbs"></div>
+<div class="smalltitle">已经插入 set 的不同状态</div>
+<div class="chips" id="enum-set"></div>
+<div class="controls"><button id="enum-reset">重置</button><button id="enum-prev">上一步</button><button class="primary" id="enum-next">下一步</button><button id="enum-end">运行到底</button></div>
+</section>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const names=['反转全部','反转偶数','反转奇数','反转 3k+1'];
+const ary=m=>[3,2,1,0].map(k=>(m>>k)&1);
+const sum=a=>a.reduce((s,v)=>s+v,0);
+const valid=(cnt,p)=>cnt<=p&&(p-cnt)%2===0;
+const affected=(k,j)=>k===0||(k===1&&j%2===0)||(k===2&&j%2===1)||(k===3&&j%3===1);
+const state=(m,n)=>Array.from({length:n},(_,i)=>ary(m).reduce((s,v,k)=>s^(v&&affected(k,i+1)?1:0),1)).join('');
+const setText=(id,x)=>$(id).textContent=x;
+function bulbMarkup(v,i){return '<div class="bulb '+(v?'on':'off')+'" aria-label="灯泡'+(i+1)+(v?'开':'关')+'"><span>'+(i+1)+'</span><svg viewBox="0 0 48 59" aria-hidden="true">'+(v?'<path d="M24 1v6M4 13l5 4M44 13l-5 4M1 27h6M47 27h-6" fill="none" stroke="#f0b52c" stroke-width="2.1" stroke-linecap="round"/>':'')+'<path d="M15 42v-4C15 34 8 31 8 23a16 16 0 1 1 32 0c0 8-7 11-7 15v4Z" fill="'+(v?'#ffcd43':'var(--off)')+'" stroke="'+(v?'#b8770c':'#65738a')+'" stroke-width="1.5"/><path d="M16 45h16v6H16z" fill="#8492a8"/><path d="M19 54h10" stroke="#8492a8" stroke-width="3" stroke-linecap="round"/></svg><strong>'+v+'</strong></div>'}
+function drawBulbs(id,s){const e=$(id);e.style.setProperty('--cols',Math.min(s.length,12)||1);e.innerHTML=[...s].map((v,i)=>bulbMarkup(Number(v),i)).join('')}
+function bitsMarkup(m,interactive){return ary(m).map((b,k)=>'<div><div class="bitlabel">开关 '+(k+1)+' · 位 '+(3-k)+'</div>'+(interactive?'<button type="button" class="bit '+(b?'on':'')+'" data-k="'+k+'" aria-label="反转开关 '+(k+1)+' 的奇偶位" aria-pressed="'+Boolean(b)+'">'+b+'</button>':'<div class="bit '+(b?'on':'')+'">'+b+'</div>')+'<div class="bitlabel">'+(b?'奇数次':'偶数次')+'</div></div>').join('')}
+let counts=[0,0,0,0],history=[];
+function simRender(){const n=Number($('sim-n').value),m=counts.reduce((s,v,k)=>s|((v%2)<<(3-k)),0),s=state(m,n);setText('sim-n-value',n);drawBulbs('sim-bulbs',s);setText('sim-total',sum(counts));setText('sim-bits',ary(m).join(''));setText('sim-lit',[...s].filter(v=>v==='1').length);setText('sim-state',s);setText('sim-history','操作序列：'+(history.length?(history.length>24?'… → ':'')+history.slice(-24).join(' → '):'尚未按压'));counts.forEach((v,k)=>setText('sim-count-'+k,'已按 '+v+' 次'))}
+$('sim-buttons').innerHTML=names.map((name,k)=>'<button data-k="'+k+'">开关 '+(k+1)+' · '+name+'<small id="sim-count-'+k+'">已按 0 次</small></button>').join('');
+$('sim-buttons').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=Number(b.dataset.k);counts[k]++;history.push(k+1);simRender()});
+function simReset(){counts=[0,0,0,0];history=[];simRender()}
+$('sim-reset').onclick=simReset;$('sim-n').oninput=simReset;
+function parityRender(){const p=Number($('parity-p').value);setText('parity-value',p);let c=0;$('parity-grid').innerHTML=Array.from({length:16},(_,m)=>{const a=ary(m),cnt=sum(a),ok=valid(cnt,p);if(ok)c++;return '<div class="combo '+(ok?'ok':'')+'"><strong class="mono">'+a.join('')+'</strong>cnt='+cnt+'<br>'+ (ok?'合法':cnt>p?'超出次数':'奇偶不符')+'</div>'}).join('');setText('parity-count',c)}
+$('parity-p').oninput=parityRender;
+let periodMask=13;
+function periodRender(){let html='<span></span>'+Array.from({length:12},(_,i)=>'<span class="'+(i>=6?'second':'')+'">'+(i+1)+'</span>').join('');for(let k=0;k<4;k++){html+='<span>开关'+(k+1)+'</span>';for(let j=1;j<=12;j++){const hit=affected(k,j),active=ary(periodMask)[k];html+='<span class="cell '+(hit?'hit':'')+' '+(j>6?'second':'')+'">'+(hit?(active?'✓':'●'):'·')+'</span>'}}$('period-grid').innerHTML=html;$('period-bits').innerHTML=bitsMarkup(periodMask,true);const s=state(periodMask,12);drawBulbs('period-bulbs',s);setText('period-first',s.slice(0,6));setText('period-second',s.slice(6))}
+$('period-bits').onclick=e=>{const b=e.target.closest('button[data-k]');if(b){const k=Number(b.dataset.k);periodMask^=1<<(3-k);periodRender();$('period-bits').querySelector('[data-k="'+k+'"]').focus()}};
+function maskRender(){const m=Number($('mask-input').value);setText('mask-value',m);$('mask-bits').innerHTML=bitsMarkup(m,true);const a=ary(m);$('mask-formulas').innerHTML=a.map((b,k)=>String.fromCharCode(97+k)+' = (mask &gt;&gt; '+(3-k)+') &amp; 1 = '+b).join('<br>');setText('mask-count',sum(a))}
+$('mask-input').oninput=maskRender;$('mask-bits').onclick=e=>{const b=e.target.closest('button[data-k]');if(b){const k=Number(b.dataset.k);$('mask-input').value=Number($('mask-input').value)^(1<<(3-k));maskRender();$('mask-bits').querySelector('[data-k="'+k+'"]').focus()}};
+let step=0;
+function enumRender(){const n=Number($('enum-n').value),p=Number($('enum-p').value);setText('enum-n-value',n);setText('enum-p-value',p);const seen=new Set();for(let i=0;i<step;i++){if(valid(sum(ary(i)),p))seen.add(state(i,n))}setText('enum-progress',step+' / 16');$('enum-bar').setAttribute('aria-valuenow',step);$('enum-bar').firstElementChild.style.width=(step/16*100)+'%';setText('enum-size',seen.size);$('enum-set').innerHTML=seen.size?[...seen].map(s=>'<span class="chip">'+s+'</span>').join(''):'<span class="muted">集合为空</span>';const done=step===16;setText('enum-current',done?'枚举完成':'即将处理 mask = '+step);$('enum-bits').hidden=done;$('enum-bulbs').hidden=done;const msg=$('enum-message');if(done){setText('enum-cnt','—');setText('enum-left','—');msg.className='message ok final';msg.textContent='最终答案：'+seen.size+' 种不同状态'}else{const cnt=sum(ary(step)),ok=valid(cnt,p),s=state(step,n);$('enum-bits').innerHTML=bitsMarkup(step,false);setText('enum-cnt',cnt);setText('enum-left',p-cnt);msg.className='message '+(ok?'ok':'bad');msg.textContent=ok?(seen.has(s)?'合法，但状态 '+s+' 已存在；执行下一步时集合大小不变。':'合法，新状态 '+s+'；执行下一步时插入 set。'):(cnt>p?'不合法：cnt > presses，跳过本组合。':'不合法：剩余次数为奇数，跳过本组合。');$('enum-bulbs').hidden=!ok;if(ok)drawBulbs('enum-bulbs',s)}
+$('enum-prev').disabled=step===0;$('enum-next').disabled=done;$('enum-end').disabled=done}
+function enumReset(){step=0;enumRender()}
+$('enum-n').oninput=enumReset;$('enum-p').oninput=enumReset;$('enum-reset').onclick=enumReset;$('enum-next').onclick=()=>{step=Math.min(16,step+1);enumRender()};$('enum-prev').onclick=()=>{step=Math.max(0,step-1);enumRender()};$('enum-end').onclick=()=>{step=16;enumRender()};
+const sections=['switches','parity','period','mask','enumeration'];
+function route(){const hash=location.hash.slice(1);const single=sections.includes(hash);document.body.classList.toggle('embed',single&&window.self!==window.top);sections.forEach(id=>$(id).hidden=single&&id!==hash);if(single)window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);
+simRender();parityRender();periodRender();maskRender();enumRender();route();
+</script>
+</body>
+</html>

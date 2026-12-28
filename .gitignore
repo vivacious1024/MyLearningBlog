@@ -2,6 +2,10 @@ node_modules
 docs/.vitepress/dist
 docs/.vitepress/cache
 temp.md
+docs/notes/gee
+/tests
+/workers
+docs/public/demos/gee
 
 # Editor configs
 .obsidian

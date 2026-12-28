@@ -26,13 +26,26 @@ export default defineConfig({
       // 统一的【学习笔记】侧边栏
       '/notes/': [
         {
+          text: '🎓 考研复试上机',
+          collapsed: false,
+          items: [
+            { text: '备考前言与计划', link: '/notes/gee/前言' },
+            { text: 'Day 01：C++ 输入输出与 vector', link: '/notes/gee/day01-cpp-io-vector' },
+            { text: 'Day 02：C++ string 与字符串处理', link: '/notes/gee/day02-cpp-string' },
+            { text: 'Day 03：函数、引用、pair 与 struct', link: '/notes/gee/day03-cpp-functions-pair-struct' },
+            { text: 'Day 04：sort 与 Lambda', link: '/notes/gee/day04-cpp-sort-lambda' }
+          ]
+        },
+        {
           text: '🧮 算法',
           collapsed: false,
           items: [
             { text: '260108：最大方阵和', link: '/notes/algorithm/260108-maximum-matrix-sum' },
             { text: '260120：构造最小位运算数组', link: '/notes/algorithm/260120-Constructing_a_Bitwise_Operation_Array' },
             { text: '260123：移除最小数对使数组有序', link: '/notes/algorithm/260123' },
-            { text: '260128：带传送的最小路径成本', link: '/notes/algorithm/260128' }
+            { text: '260128：带传送的最小路径成本', link: '/notes/algorithm/260128' },
+            { text: 'LeetCode 672：灯泡开关Ⅱ', link: '/notes/algorithm/leetcode-0672' },
+            { text: 'LeetCode 56：合并区间', link: '/notes/algorithm/leetcode-0056' }
           ]
         },
         {
@@ -102,6 +115,16 @@ export default defineConfig({
           items: [
             { text: '1. 基础语法', link: '/notes/python/basics' },
             { text: '2. 面向对象', link: '/notes/python/oop' }
+          ]
+        },
+        {
+          text: '🧭 Agent 开发学习笔记',
+          collapsed: false,
+          items: [
+            { text: '第 1 章：认识智能体', link: '/notes/helloAgents/chapter01-agent-basics' },
+            { text: '第 2 章：工具与执行', link: '/notes/helloAgents/chapter02-tools-and-execution' },
+            { text: '第 3 章：理解上下文', link: '/notes/helloAgents/chapter03-context' },
+            { text: '第 4 章：知识与记忆', link: '/notes/helloAgents/chapter04-knowledge-and-memory' }
           ]
         },
         {

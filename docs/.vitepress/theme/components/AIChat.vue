@@ -1,6 +1,8 @@
 <script setup>
 import { ref, nextTick } from 'vue'
 import MarkdownIt from 'markdown-it'
+import { chatWithTools } from '../chat-tools.js'
+import { SITE_GUIDANCE } from '../site-guidance.mjs'
 
 // 初始化 Markdown 解析器
 const md = new MarkdownIt({
@@ -32,11 +34,14 @@ const SYSTEM_PROMPT = `
    - 既然住在技术博客里，你当然懂很多编程和 AI 知识啦！
    - 但是如果不确定，要诚实地卖萌道歉，不能胡说八道哦。
 
+${SITE_GUIDANCE}
 现在的任务是：用最可爱的语气回答用户这轮的问题！
 `
 
 const isOpen = ref(false)
 const isLoading = ref(false)
+const isStreaming = ref(false)
+const toolStatus = ref('')
 const userInput = ref('')
 const messages = ref([
   { 
@@ -46,6 +51,10 @@ const messages = ref([
   }
 ])
 const messagesContainer = ref(null)
+const siteTools = [
+  { type: 'function', function: { name: 'search_site', description: '搜索博客公开文章，返回章节标识和摘要', parameters: { type: 'object', properties: { query: { type: 'string' } }, required: ['query'] } } },
+  { type: 'function', function: { name: 'read_section', description: '读取搜索结果中的章节', parameters: { type: 'object', properties: { id: { type: 'string' } }, required: ['id'] } } }
+]
 
 const toggleChat = () => {
   isOpen.value = !isOpen.value
@@ -71,6 +80,10 @@ const sendMessage = async () => {
   scrollToBottom()
 
   isLoading.value = true
+  isStreaming.value = false
+  let replyMessage
+  const controller = new AbortController()
+  let timeout = setTimeout(() => controller.abort(), 60000)
 
   try {
     // 构造请求消息历史
@@ -82,45 +95,38 @@ const sendMessage = async () => {
       })).slice(1) // 去掉第一条默认的欢迎语；当前消息已在历史中
     ]
 
-    const response = await fetch(API_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      signal: AbortSignal.timeout(60000),
-      body: JSON.stringify({
-        model: 'Qwen/Qwen3-8B', // 你想要使用的模型
-        messages: apiMessages,
-        temperature: 0.7,
-        max_tokens: 1000
-      })
+    const sources = await chatWithTools({
+      url: API_URL, messages: apiMessages, tools: siteTools, signal: controller.signal,
+      onActivity: () => { clearTimeout(timeout); timeout = setTimeout(() => controller.abort(), 60000) },
+      onStatus: status => { toolStatus.value = status },
+      onData: content => {
+        toolStatus.value = ''
+        if (!replyMessage) {
+          messages.value.push({ role: 'ai', content: '', html: '', sources: [] })
+          replyMessage = messages.value[messages.value.length - 1]
+        }
+        isStreaming.value = true
+        replyMessage.content += content
+        replyMessage.html = md.render(replyMessage.content)
+        scrollToBottom()
+      }
     })
-
-    if (!response.ok) throw new Error(`AI service returned HTTP ${response.status}`)
-    const data = await response.json()
-
-    if (data.error) {
-      throw new Error(data.error.message || 'API Error')
-    }
-
-    // 兼容 OpenAI/SiliconFlow 返回格式
-    const reply = data.choices?.[0]?.message?.content
-    if (typeof reply !== 'string' || !reply.trim()) throw new Error('Invalid AI response')
-    
-    // 渲染 Markdown
-    messages.value.push({ 
-      role: 'ai', 
-      content: reply,
-      html: md.render(reply)
-    })
+    if (!replyMessage?.content.trim()) throw new Error('Invalid AI response')
+    replyMessage.sources = sources
   } catch (e) {
     console.error(e)
+    if (replyMessage) replyMessage.failed = true
     messages.value.push({ 
       role: 'ai', 
       content: '连接失败',
       failed: true,
-      html: '连接失败：请检查 API 地址是否正确。'
+      html: replyMessage ? '回答中断，请重试。' : '连接失败或等待超时，请稍后重试。'
     })
   } finally {
+    clearTimeout(timeout)
     isLoading.value = false
+    isStreaming.value = false
+    toolStatus.value = ''
     scrollToBottom()
   }
 }
@@ -150,13 +156,24 @@ const sendMessage = async () => {
             <div class="avatar">{{ msg.role === 'ai' ? '🤖' : '👤' }}</div>
             <!-- 使用 v-html 渲染 Markdown -->
             <div v-if="msg.role === 'user'" class="bubble markdown-body user-text">{{ msg.content }}</div>
-            <div v-else class="bubble markdown-body" v-html="msg.html"></div>
+            <div v-else class="bubble markdown-body">
+              <div v-html="msg.html"></div>
+              <details v-if="msg.sources?.length" class="source-details">
+                <summary>查看工具返回的原文（{{ msg.sources.length }}）</summary>
+                <div v-for="source in msg.sources" :key="source.id" class="source-item">
+                  <a :href="source.url" target="_blank" rel="noopener noreferrer">{{ source.title }}</a>
+                  <span> · {{ source.section || '正文' }} · {{ source.kind === 'section' ? '读取章节' : '搜索摘要' }}</span>
+                  <pre>{{ source.content }}</pre>
+                  <small v-if="source.truncated">内容已截断，请打开原文查看。</small>
+                </div>
+              </details>
+            </div>
           </div>
           
-          <div v-if="isLoading" class="message ai">
+          <div v-if="isLoading && (!isStreaming || toolStatus)" class="message ai">
             <div class="avatar">🤖</div>
             <div class="bubble loading">
-              <span class="dot">.</span><span class="dot">.</span><span class="dot">.</span>
+              <template v-if="toolStatus">{{ toolStatus }}</template><template v-else><span class="dot">.</span><span class="dot">.</span><span class="dot">.</span></template>
             </div>
           </div>
         </div>
@@ -180,6 +197,10 @@ const sendMessage = async () => {
 </template>
 
 <style scoped>
+.source-details { margin-top: 12px; font-size: 0.9em; }
+.source-details summary { cursor: pointer; }
+.source-item { margin-top: 10px; }
+.source-item pre { max-height: 240px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
 /* 根容器：防止样式污染全局 */
 .ai-chat-root {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
