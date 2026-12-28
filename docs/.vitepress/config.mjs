@@ -1,7 +1,13 @@
 import { defineConfig } from 'vitepress'
 import mathjax3 from 'markdown-it-mathjax3'
+import { rmSync } from 'node:fs'
+import { join } from 'node:path'
 
 export default defineConfig({
+  // Tina 后台保留给本地使用，生产构建不发布后台文件。
+  buildEnd: ({ outDir }) => {
+    rmSync(join(outDir, 'admin'), { recursive: true, force: true })
+  },
   markdown: {
     config: (md) => {
       md.use(mathjax3)
@@ -18,8 +24,7 @@ export default defineConfig({
       { text: '首页', link: '/' },
       { text: '笔记', link: '/notes/web/vitepress-intro' },
       { text: '其他网址', link: '/notes/websites' },
-      { text: '随想', link: '/notes/thoughts/' },
-      { text: '进入编辑模式', link: '/admin/index.html', target: '_blank' }
+      { text: '随想', link: '/notes/thoughts/' }
     ],
 
     sidebar: {
