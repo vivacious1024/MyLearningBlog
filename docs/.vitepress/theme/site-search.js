@@ -1,5 +1,5 @@
 // Vite 会在构建时收集 Markdown；动态导入使索引只在使用工具时加载。
-const pages = import.meta.glob(['../../**/*.md', '!../../.vitepress/**', '!../../public/**'], {
+const pages = import.meta.glob(['../../**/*.md', '!../../AGENTS.md', '!../../.vitepress/**', '!../../public/**'], {
   query: '?raw', import: 'default', eager: true
 })
 

@@ -4,6 +4,7 @@ import { rmSync } from 'node:fs'
 import { join } from 'node:path'
 
 export default defineConfig({
+  srcExclude: ['AGENTS.md'],
   // Tina 后台保留给本地使用，生产构建不发布后台文件。
   buildEnd: ({ outDir }) => {
     rmSync(join(outDir, 'admin'), { recursive: true, force: true })
@@ -38,7 +39,10 @@ export default defineConfig({
             { text: 'Day 01：C++ 输入输出与 vector', link: '/notes/gee/day01-cpp-io-vector' },
             { text: 'Day 02：C++ string 与字符串处理', link: '/notes/gee/day02-cpp-string' },
             { text: 'Day 03：函数、引用、pair 与 struct', link: '/notes/gee/day03-cpp-functions-pair-struct' },
-            { text: 'Day 04：sort 与 Lambda', link: '/notes/gee/day04-cpp-sort-lambda' }
+            { text: 'Day 04：sort 与 Lambda', link: '/notes/gee/day04-cpp-sort-lambda' },
+            { text: 'Day 05：枚举、位运算与模拟', link: '/notes/gee/day05-cpp-enumeration-bit-simulation' },
+            { text: 'Day 06：二维数组与矩阵遍历', link: '/notes/gee/day06-cpp-matrix-traversal' },
+            { text: 'Day 07：map 与 unordered_map', link: '/notes/gee/day07-cpp-map-unordered-map' }
           ]
         },
         {
@@ -50,7 +54,8 @@ export default defineConfig({
             { text: '260123：移除最小数对使数组有序', link: '/notes/algorithm/260123' },
             { text: '260128：带传送的最小路径成本', link: '/notes/algorithm/260128' },
             { text: 'LeetCode 672：灯泡开关Ⅱ', link: '/notes/algorithm/leetcode-0672' },
-            { text: 'LeetCode 56：合并区间', link: '/notes/algorithm/leetcode-0056' }
+            { text: 'LeetCode 56：合并区间', link: '/notes/algorithm/leetcode-0056' },
+            { text: 'LeetCode 136：只出现一次的数字', link: '/notes/algorithm/leetcode-0136' }
           ]
         },
         {
@@ -129,7 +134,8 @@ export default defineConfig({
             { text: '第 1 章：认识智能体', link: '/notes/helloAgents/chapter01-agent-basics' },
             { text: '第 2 章：工具与执行', link: '/notes/helloAgents/chapter02-tools-and-execution' },
             { text: '第 3 章：理解上下文', link: '/notes/helloAgents/chapter03-context' },
-            { text: '第 4 章：知识与记忆', link: '/notes/helloAgents/chapter04-knowledge-and-memory' }
+            { text: '第 4 章：知识与记忆', link: '/notes/helloAgents/chapter04-knowledge-and-memory' },
+            { text: '第 5 章：智能体记忆', link: '/notes/helloAgents/chapter05-agent-memory' }
           ]
         },
         {

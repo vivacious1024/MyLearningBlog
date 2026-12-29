@@ -43,3 +43,7 @@ pnpm-debug.log*
 # Debug files
 waline
 debug
+
+#background
+AGENTS.md
+ROADMAP.md

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeetCode 136 · 异或交互实验</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f7fb;--paper:#fff;--ink:#172944;--muted:#60718a;--line:#dce4ef;--soft:#edf3fb;--accent:#2563b7;--good:#167247;--goodbg:#e6f5ec;--bad:#9c4a28;--badbg:#fff0e4;font:15px/1.55 system-ui,-apple-system,"Microsoft YaHei",sans-serif}@media(prefers-color-scheme:dark){:root{--bg:#111925;--paper:#192333;--ink:#e7edf7;--muted:#abbad1;--line:#35455b;--soft:#23334a;--accent:#8bbcff;--good:#83d9a7;--goodbg:#193a2d;--bad:#ffc095;--badbg:#413023}}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg)}main{max-width:920px;margin:auto;padding:16px}header{margin:5px 0 15px}h1{font-size:clamp(22px,4vw,32px);line-height:1.25;margin:0 0 8px}h2{font-size:21px;margin:0 0 6px;line-height:1.35}p{margin:7px 0 12px}.muted{font-size:13px;color:var(--muted)}.panel{border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:20px;margin-bottom:16px}.embed main{padding:4px}.embed header,.embed nav{display:none}.embed .panel{margin:0}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.spread{justify-content:space-between}nav{margin-bottom:18px}nav a{border:1px solid var(--line);border-radius:20px;padding:6px 10px;text-decoration:none;color:var(--accent);font-size:13px}.controls{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.controls button{flex:1;min-width:80px}button,input{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:8px;background:var(--soft);padding:8px 10px}button{cursor:pointer}button:hover:not(:disabled){border-color:var(--accent)}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.primary{background:#2365c1;color:#fff;border-color:#2365c1}.mono,code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}code{color:var(--accent)}.message{padding:10px 12px;border-radius:9px;background:var(--soft);margin:10px 0;font-size:14px;overflow-wrap:anywhere}.ok{background:var(--goodbg);color:var(--good)}.bad{background:var(--badbg);color:var(--bad)}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}.stat{background:var(--soft);padding:9px;border-radius:9px}.stat span{display:block;font-size:11px;color:var(--muted)}.stat strong{font-size:21px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0}.fields label{display:grid;gap:3px;font-size:13px;color:var(--muted)}.fields input{width:100%;min-width:0}.bitrow{display:grid;grid-template-columns:62px minmax(0,1fr) 46px;gap:6px;align-items:center;margin:5px 0}.bgrid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;min-width:0}.bit{display:grid;place-items:center;min-height:32px;background:var(--soft);border:1px solid var(--line);border-radius:5px;font:700 15px ui-monospace,Consolas,monospace;padding:0;min-width:0}.bit.one{color:var(--accent);border-color:var(--accent);background:var(--soft)}.bit.result.one{background:var(--goodbg);color:var(--good);border-color:var(--good)}.bitlabel{font-size:12px;color:var(--muted)}.bitpos{font-size:10px;color:var(--muted);text-align:center}.fullbits{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;min-width:0}.fullbits .bit{height:25px;min-height:0;font-size:12px}.line{height:1px;background:var(--line);margin:9px 0}.cards{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:10px 0}.cardnum{min-width:45px;padding:8px;border-radius:7px;background:var(--soft);border:1px solid var(--line);font:700 16px ui-monospace,Consolas,monospace;text-align:center}.cardnum.single{background:var(--goodbg);color:var(--good);border-color:var(--good)}.cardnum.pair{border-color:var(--accent);color:var(--accent)}.cardnum.cancelled{text-decoration:line-through;opacity:.5}.cardnum.active{background:#2365c1;color:#fff;border-color:#2365c1}.cardnum.past{background:var(--goodbg);color:var(--good)}.numberbox{display:grid;gap:3px;text-align:center;min-width:48px}.numberbox small{font-size:11px;color:var(--muted)}.group{padding:7px 9px;border:1px solid var(--line);border-radius:9px;display:flex;gap:5px;align-items:center}.progress{height:5px;background:var(--soft);border-radius:999px;overflow:hidden}.progress div{height:100%;background:#3575c7}.big{font-size:26px;font-weight:700;color:var(--good)}.inputline{width:100%;min-width:0}.scanbits{display:grid;grid-template-columns:74px minmax(0,1fr);gap:8px;margin:7px 0;align-items:center}.scanbits strong{font:12px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}.truthrow{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px 0}.truthrow div{border:1px solid var(--line);border-radius:6px;padding:4px 8px;font:13px ui-monospace,Consolas,monospace}[hidden]{display:none!important}@media(max-width:500px){:root{font-size:14px}.panel{padding:12px}.embed main{padding:2px}.bitrow{grid-template-columns:43px minmax(0,1fr) 34px;gap:4px}.bit{font-size:13px;min-height:28px}.stat strong{font-size:16px}.controls button{min-width:70px;padding:7px 6px}.cards{gap:4px}.cardnum{min-width:39px;padding:6px}.scanbits{grid-template-columns:68px minmax(0,1fr)}}
+</style>
+</head>
+<body><main>
+<header><h1>只出现一次的数字 · 异或交互实验</h1><p class="muted">从逐位运算到成对抵消，再到 O(n) 时间、O(1) 额外空间的完整算法。</p></header>
+<nav class="row"><a href="#xor">逐位异或</a><a href="#cancel">成对抵消</a><a href="#scan">算法模拟</a><a href="#">全部模块</a></nav>
+<section class="panel" id="xor">
+<h2>按位异或：相同为 0，不同为 1</h2><p class="muted">输入 0—255 的整数，或点击任意输入位进行反转。</p>
+<div class="fields"><label>整数 A<input type="number" id="a" min="0" max="255" value="5"></label><label>整数 B<input type="number" id="b" min="0" max="255" value="3"></label></div>
+<div class="controls"><button id="same">令 B = A</button><button id="zero">令 B = 0</button><button id="xor-reset">恢复示例</button></div>
+<div class="bitrow"><span></span><div class="bgrid" id="positions"></div><span></span></div>
+<div id="xor-bits"></div>
+<div class="message" id="xor-message" aria-live="polite"></div>
+<div class="truthrow"><div>0 ^ 0 = 0</div><div>0 ^ 1 = 1</div><div>1 ^ 0 = 1</div><div>1 ^ 1 = 0</div></div>
+</section>
+<section class="panel" id="cancel">
+<h2>成对抵消：相同的数字去哪了？</h2><p class="muted">利用交换律与结合律进行数学分组，不代表实际程序需要排序。</p>
+<p class="muted">原数组</p><div class="cards" id="cancel-original"></div>
+<p class="muted">当前表达式</p><div class="cards" id="cancel-current"></div>
+<div class="message" id="cancel-message" aria-live="polite"></div>
+<div class="stats"><div class="stat"><span>原始元素数</span><strong>5</strong></div><div class="stat"><span>已抵消的数字对</span><strong id="cancel-count">0</strong></div><div class="stat"><span>异或总值（始终不变）</span><strong>4</strong></div></div>
+<div class="controls"><button id="cancel-reset">重置</button><button id="cancel-prev">上一步</button><button class="primary" id="cancel-next">下一步</button></div>
+</section>
+<section class="panel" id="scan">
+<h2>完整算法 · 逐步模拟</h2><p class="muted">逐个元素执行 res ^= x，只维护一个累积结果。输入最多 20 个 32 位有符号整数。</p>
+<label for="input">数组（逗号分隔，或 JSON 数组）</label><input id="input" class="inputline mono" value="4,1,2,1,2">
+<div class="controls"><button class="primary" id="load">应用数组</button><button data-array="2,2,1">示例一</button><button data-array="4,1,2,1,2">示例二</button><button data-array="-3,5,5,2,2">负数</button><button data-array="0">零</button></div>
+<div class="message bad" id="error" role="alert" hidden></div>
+<div class="message bad" id="premise" hidden>当前数组不满足「一个元素出现一次、其余元素恰好两次」的条件；仍可观察异或总值，但它不一定是唯一元素。</div>
+<div class="cards" id="array"></div>
+<div class="stats"><div class="stat"><span>当前 res</span><strong id="res">0</strong></div><div class="stat"><span>已处理元素</span><strong id="step">0 / 5</strong></div><div class="stat"><span>下一个元素</span><strong id="next-value">4</strong></div></div>
+<div class="progress"><div id="progress"></div></div>
+<div class="message" id="scan-message" aria-live="polite"></div>
+<div id="scan-bits"></div>
+<div class="controls"><button id="reset">重置</button><button id="prev">上一步</button><button class="primary" id="next">下一步</button><button id="end">运行到底</button></div>
+</section>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const setText=(id,x)=>$(id).textContent=x;
+const bitString=(x,w)=>(x>>>0).toString(2).padStart(w,'0');
+const reduceXor=a=>a.reduce((r,x)=>r^x,0);
+const names=['xor','cancel','scan'];
+function route(){const hash=location.hash.slice(1),single=names.includes(hash);names.forEach(id=>$(id).hidden=single&&id!==hash);document.body.classList.toggle('embed',single&&window.self!==window.top);if(single)window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);
+$('positions').innerHTML=Array.from({length:8},(_,i)=>'<span class="bitpos">'+(7-i)+'</span>').join('');
+function xorRender(){
+ const raw=[$('a').value,$('b').value],v=raw.map(Number),msg=$('xor-message');
+ if(raw.some(x=>x==='')||v.some(x=>!Number.isInteger(x)||x<0||x>255)){$('xor-bits').innerHTML='';msg.className='message bad';msg.textContent='请输入 0 到 255 的整数。';return}
+ const [a,b]=v,r=a^b;
+ $('xor-bits').innerHTML=[['A',a,'a'],['B',b,'b'],['A ^ B',r,'r']].map(([label,x,kind])=>'<div class="bitrow"><span class="bitlabel">'+label+'</span><div class="bgrid">'+[...bitString(x,8)].map((c,i)=>kind==='r'?'<span class="bit result '+(c==='1'?'one':'')+'">'+c+'</span>':'<button class="bit '+(c==='1'?'one':'')+'" data-kind="'+kind+'" data-pos="'+(7-i)+'" aria-label="'+label+' 第 '+(7-i)+' 位，点击切换">'+c+'</button>').join('')+'</div><strong class="mono">'+x+'</strong></div>').join('');
+ msg.className='message ok';msg.textContent=a+' ^ '+b+' = '+r+(a===b?'；相同的数字异或为 0。':a===0||b===0?'；与 0 异或保持原值。':'；每个二进制位独立运算。');
+}
+['a','b'].forEach(id=>$(id).oninput=xorRender);
+$('same').onclick=()=>{$('b').value=$('a').value;xorRender()};$('zero').onclick=()=>{$('b').value=0;xorRender()};$('xor-reset').onclick=()=>{$('a').value=5;$('b').value=3;xorRender()};
+$('xor-bits').onclick=e=>{const el=e.target.closest('button[data-kind]');if(!el)return;const id=el.dataset.kind,p=Number(el.dataset.pos);$(id).value=Number($(id).value)^(1<<p);xorRender();$('xor-bits').querySelector('[data-kind="'+id+'"][data-pos="'+p+'"]').focus()};
+const card=(x,cls='')=>'<span class="cardnum '+cls+'">'+x+'</span>';
+let cs=0;
+function cancelRender(){const f=[['依次异或全部元素，结果不受运算顺序影响。',[4,1,2,1,2]],['利用交换律与结合律，将两个 1、两个 2 分到一起。'],['1 ^ 1 = 0，消除第一对相同数字。'],['2 ^ 2 = 0，再消除第二对数字。'],['4 ^ 0 ^ 0 = 4，唯一出现一次的数字保留下来。']];$('cancel-original').innerHTML=[4,1,2,1,2].map(x=>card(x,x===4?'single':'pair')).join('');let group=(x)=>'<span class="group">'+card(x,'pair')+'<span>^</span>'+card(x,'pair')+'</span>';let expr=cs===0?[4,1,2,1,2].map(x=>card(x)).join(' ^ '):cs===4?card(4,'single'):[card(4,'single'),cs>=2?card(0,'cancelled'):group(1),cs>=3?card(0,'cancelled'):group(2)].join(' ^ ');$('cancel-current').innerHTML=expr;setText('cancel-message',f[cs][0]);$('cancel-message').className='message '+(cs===4?'ok':'');setText('cancel-count',Math.min(2,Math.max(0,cs-1)));$('cancel-prev').disabled=cs===0;$('cancel-next').disabled=cs===4}
+$('cancel-reset').onclick=()=>{cs=0;cancelRender()};$('cancel-prev').onclick=()=>{cs=Math.max(0,cs-1);cancelRender()};$('cancel-next').onclick=()=>{cs=Math.min(4,cs+1);cancelRender()};
+let data=[],step=0,good=false;
+function parseArray(s){s=s.trim();if(!s)throw Error('请输入非空数组。');let a;if(s.startsWith('[')){try{a=JSON.parse(s)}catch{throw Error('JSON 格式错误。')}}else{const parts=s.split(/[,，]/);if(parts.some(x=>!/^\s*[+-]?\d+\s*$/.test(x)))throw Error('请用逗号分隔整数。');a=parts.map(Number)}if(!Array.isArray(a)||a.length===0||a.length>20||!a.every(x=>Number.isInteger(x)&&x>=-2147483648&&x<=2147483647))throw Error('请提供 1—20 个合法的 32 位有符号整数。');return a}
+function checkPremise(a){const m=new Map;for(const x of a)m.set(x,(m.get(x)||0)+1);const c=[...m.values()];return c.filter(x=>x===1).length===1&&c.every(x=>x===1||x===2)}
+function load(){try{const a=parseArray($('input').value);data=a;step=0;good=checkPremise(a);$('error').hidden=true;$('premise').hidden=good;renderScan()}catch(e){$('error').hidden=false;setText('error',e.message)}}
+function renderScan(){if(!data.length)return;const r=reduceXor(data.slice(0,step)),finished=step===data.length,x=finished?0:data[step],newR=r^x,w=data.some(v=>v<0||v>255)?32:8;setText('res',r);setText('step',step+' / '+data.length);setText('next-value',finished?'—':x);$('progress').style.width=(step/data.length*100)+'%';$('array').innerHTML=data.map((v,i)=>'<div class="numberbox"><small>'+i+'</small>'+card(v,i===step?'active':i<step?'past':'')+'<small>'+(i===step?'↑ i':'&nbsp;')+'</small></div>').join('');
+ const msg=$('scan-message');msg.className='message '+(finished&&good?'ok':'');msg.textContent=finished?(good?'完成：唯一出现一次的元素为 '+r+'。':'完成：全部元素的异或值为 '+r+'。'):'即将执行：res = '+r+' ^ '+x+' = '+newR+'。';
+ $('scan-bits').innerHTML=finished?'':('<p class="muted">'+(w===32?'32 位补码（每行 8 位，从高位到低位）':'显示低 8 位，高位均为 0')+'</p>'+[['res',r],['nums[i]',x],['异或结果',newR]].map(([l,v],k)=>'<div class="scanbits"><strong>'+l+'<br>'+v+'</strong><div class="fullbits">'+[...bitString(v,w)].map(c=>'<span class="bit '+(c==='1'?'one':'')+' '+(k===2?'result':'')+'">'+c+'</span>').join('')+'</div></div>').join(''));
+ $('prev').disabled=step===0;$('next').disabled=finished;$('end').disabled=finished
+}
+$('load').onclick=load;document.querySelectorAll('[data-array]').forEach(b=>b.onclick=()=>{$('input').value=b.dataset.array;load()});$('input').onkeydown=e=>{if(e.key==='Enter')load()};
+$('reset').onclick=()=>{step=0;renderScan()};$('prev').onclick=()=>{step=Math.max(0,step-1);renderScan()};$('next').onclick=()=>{step=Math.min(data.length,step+1);renderScan()};$('end').onclick=()=>{step=data.length;renderScan()};
+xorRender();cancelRender();load();route();
+</script>
+</body></html>
