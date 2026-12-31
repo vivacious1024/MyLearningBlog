@@ -42,7 +42,10 @@ export default defineConfig({
             { text: 'Day 04：sort 与 Lambda', link: '/notes/gee/day04-cpp-sort-lambda' },
             { text: 'Day 05：枚举、位运算与模拟', link: '/notes/gee/day05-cpp-enumeration-bit-simulation' },
             { text: 'Day 06：二维数组与矩阵遍历', link: '/notes/gee/day06-cpp-matrix-traversal' },
-            { text: 'Day 07：map 与 unordered_map', link: '/notes/gee/day07-cpp-map-unordered-map' }
+            { text: 'Day 07：map 与 unordered_map', link: '/notes/gee/day07-cpp-map-unordered-map' },
+            { text: 'Day 08：set、unordered_set 与 multiset', link: '/notes/gee/day08-cpp-set-unordered-set-multiset' },
+            { text: 'Day 09：数学、最大公约数与模拟', link: '/notes/gee/day09-cpp-math-gcd-lcm-simulation' },
+            { text: 'Day 10：第一阶段复习与模拟', link: '/notes/gee/day10-cpp-stage1-review-mock' }
           ]
         },
         {
@@ -135,7 +138,9 @@ export default defineConfig({
             { text: '第 2 章：工具与执行', link: '/notes/helloAgents/chapter02-tools-and-execution' },
             { text: '第 3 章：理解上下文', link: '/notes/helloAgents/chapter03-context' },
             { text: '第 4 章：知识与记忆', link: '/notes/helloAgents/chapter04-knowledge-and-memory' },
-            { text: '第 5 章：智能体记忆', link: '/notes/helloAgents/chapter05-agent-memory' }
+            { text: '第 5 章：智能体记忆', link: '/notes/helloAgents/chapter05-agent-memory' },
+            { text: '第 6 章：多智能体协作', link: '/notes/helloAgents/chapter06-multi-agent-collaboration' },
+            { text: '第 7 章：自进化智能体', link: '/notes/helloAgents/chapter07-self-evolving-agents' }
           ]
         },
         {
