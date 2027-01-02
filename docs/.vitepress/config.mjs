@@ -45,7 +45,9 @@ export default defineConfig({
             { text: 'Day 07：map 与 unordered_map', link: '/notes/gee/day07-cpp-map-unordered-map' },
             { text: 'Day 08：set、unordered_set 与 multiset', link: '/notes/gee/day08-cpp-set-unordered-set-multiset' },
             { text: 'Day 09：数学、最大公约数与模拟', link: '/notes/gee/day09-cpp-math-gcd-lcm-simulation' },
-            { text: 'Day 10：第一阶段复习与模拟', link: '/notes/gee/day10-cpp-stage1-review-mock' }
+            { text: 'Day 10：第一阶段复习与模拟', link: '/notes/gee/day10-cpp-stage1-review-mock' },
+            { text: 'Day 11：哈希算法与应用', link: '/notes/gee/day11-cpp-hash-algorithms' },
+            { text: 'Day 12：双指针基础', link: '/notes/gee/day12-cpp-two-pointers-1' }
           ]
         },
         {
@@ -140,7 +142,8 @@ export default defineConfig({
             { text: '第 4 章：知识与记忆', link: '/notes/helloAgents/chapter04-knowledge-and-memory' },
             { text: '第 5 章：智能体记忆', link: '/notes/helloAgents/chapter05-agent-memory' },
             { text: '第 6 章：多智能体协作', link: '/notes/helloAgents/chapter06-multi-agent-collaboration' },
-            { text: '第 7 章：自进化智能体', link: '/notes/helloAgents/chapter07-self-evolving-agents' }
+            { text: '第 7 章：自进化智能体', link: '/notes/helloAgents/chapter07-self-evolving-agents' },
+            { text: '第 8 章：Agentic RL', link: '/notes/helloAgents/chapter08-agentic-rl' }
           ]
         },
         {
